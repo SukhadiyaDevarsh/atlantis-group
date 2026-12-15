@@ -15,6 +15,37 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "the-skylon",
+    name: "The Skylon",
+    status: "New Launch",
+    location: "New Nikol, Ahmedabad",
+    type: "Premium Offices & Showrooms · G+10",
+    copy: "Atlantis Group's newest commercial landmark, opposite Raspan Arcade in New Nikol. Two stepped towers rise from a corner plot on 30 m and 24 m wide roads: high-street showrooms on the lower floors and premium offices above, many opening onto private landscaped terraces. Double-height entrance foyers, VRV air-conditioning provision and two levels of basement parking complete a workplace built to grow with your business.",
+    cardImage: "/projects/the-skylon/corner-dusk.jpg",
+    developer: "Sky Developer",
+    address: "Survey No. 302/1/2 + 303/2, TP 102, FP 69/2 + 70, Opp. Raspan Arcade, Nr. Rajhans Cinema, Opp. Krishna Party Plot, New Nikol, Ahmedabad 382350",
+    amenities: [
+      "Corner plot on 30 m and 24 m wide roads",
+      "Showrooms on the lower floors, offices above",
+      "Landscaped terraces for upper-floor offices",
+      "Double-height entrance foyers",
+      "Multiple lift cores serving every floor",
+      "Two levels of basement parking",
+      "VRV air-conditioning provision with A.C. points",
+      "Earthquake-resistant R.C.C. frame structure",
+      "Flush glazing facade with decorative main glazing",
+      "Concealed copper wiring with MCB/ELCB",
+      "Space for substation and DG set",
+    ],
+    gallery: [
+      { src: "/projects/the-skylon/corner-dusk.jpg", alt: "The Skylon corner view at dusk" },
+      { src: "/projects/the-skylon/corner-day.jpg", alt: "The Skylon corner view in daylight" },
+      { src: "/projects/the-skylon/street-view.jpg", alt: "The Skylon street-side elevation" },
+      { src: "/projects/the-skylon/aerial-terraces.jpg", alt: "The Skylon aerial view of the landscaped terraces" },
+      { src: "/projects/the-skylon/entrance-lobby.jpg", alt: "The Skylon Block A entrance lobby" },
+    ],
+  },
+  {
     slug: "the-edge",
     name: "The Edge",
     status: "80% Sold Out",

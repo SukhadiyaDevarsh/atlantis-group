@@ -4,7 +4,7 @@ import ContactForm from "./ContactForm";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
 import SiteHeader from "./SiteHeader";
-import HeroSlider from "./HeroSlider";
+import HeroVideo from "./HeroVideo";
 import { projects } from "./projects-data";
 import { SITE_URL } from "./site";
 
@@ -22,6 +22,10 @@ const panelImages: Record<string, string> = {
 const panelPositions: Record<string, string> = {
   "raspan-arcade": "25% center",
 };
+
+/* Panels sized to their render's own 16:10 shape so it shows whole, uncropped
+   (the panel may run past the fold on short screens) */
+const panelUncropped = new Set(["the-skylon"]);
 
 /* Company details for search engines (Google's knowledge panel, brand searches) */
 const organizationJsonLd = {
@@ -47,7 +51,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
       <SiteHeader />
-      <HeroSlider />
+      <HeroVideo />
       <TrustBar />
       <Projects />
       <Philosophy />
@@ -100,17 +104,32 @@ function Projects() {
       {projects.map((p, i) => {
         const [first, ...rest] = p.name.split(" ");
         return (
-          <article key={p.slug} className="relative overflow-hidden bg-[#111] text-white md:h-[min(100svh,62.5vw)] md:min-h-[620px]">
+          <article
+            key={p.slug}
+            className={`relative overflow-hidden bg-[#111] text-white md:min-h-[620px] ${
+              panelUncropped.has(p.slug) ? "md:h-[62.5vw]" : "md:h-[min(100svh,62.5vw)]"
+            }`}
+          >
             {/* Phones: full photo on top, text below. Larger screens: text over a full-screen photo */}
             <div className="relative aspect-[16/10] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto">
-              <Image
-                src={panelImages[p.slug] ?? p.cardImage}
-                alt={`${p.name} — ${p.type}`}
-                fill
-                sizes="100vw"
-                className="origin-left scale-[1.04] object-cover"
-                style={{ objectPosition: panelPositions[p.slug] ?? "center" }}
-              />
+              {panelUncropped.has(p.slug) ? (
+                <Image
+                  src={panelImages[p.slug] ?? p.cardImage}
+                  alt={`${p.name} — ${p.type}`}
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <Image
+                  src={panelImages[p.slug] ?? p.cardImage}
+                  alt={`${p.name} — ${p.type}`}
+                  fill
+                  sizes="100vw"
+                  className="origin-left scale-[1.04] object-cover"
+                  style={{ objectPosition: panelPositions[p.slug] ?? "center" }}
+                />
+              )}
               <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0)_55%),linear-gradient(0deg,rgba(0,0,0,.5),transparent_40%)] md:block" />
             </div>
             <Reveal className="relative z-10 px-6 pb-16 pt-8 md:absolute md:bottom-[clamp(70px,10vh,120px)] md:left-16 md:max-w-xl md:p-0 md:pr-6">

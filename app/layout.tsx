@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s | Atlantis Group",
   },
   description:
-    "Atlantis Group is an Ahmedabad real estate developer since 1989: The Edge, Raspan Arcade, Atlantis Industrial Park, Shaligram Homes and Satvat Residency. Commercial offices, shops, industrial plots and homes.",
+    "Atlantis Group is an Ahmedabad real estate developer since 1989: The Skylon, The Edge, Raspan Arcade, Atlantis Industrial Park, Shaligram Homes and Satvat Residency. Commercial offices, shops, industrial plots and homes.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
